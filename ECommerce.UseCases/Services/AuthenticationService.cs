@@ -21,7 +21,10 @@ internal class AuthenticationService(IIdentityService identityService) : IAuthen
         var passwordResult = await identityService.CheckPasswordAsync(loginDto.Email, loginDto.Password, ct);
 
         if(!passwordResult.IsSuccess)
-            return Result<UserDto>.Fail(userResult.Errors);
+            return Result<UserDto>.Fail(passwordResult.Errors);
+
+
+
             
         if(!passwordResult.Data)
             return Result<UserDto>.Fail(Error.Unauthorized("Invalid Email or Password"));
@@ -33,5 +36,24 @@ internal class AuthenticationService(IIdentityService identityService) : IAuthen
             Token = "Token"
         };
 
+    }
+
+    public async Task<Result<UserDto>> RegisterAsync(RegisterDto registerDto, CancellationToken ct = default)
+    {
+       var userResult = await identityService.CreateUserAsync(registerDto, ct);
+
+        if (!userResult.IsSuccess)
+        {
+            return Result<UserDto>.Fail(userResult.Errors);
+        }
+
+        var user = userResult.Data;
+
+        return Result<UserDto>.Ok(new UserDto()
+        {
+            Email = user.Email,
+            DisplayName = user.DisplayName,
+            Token = "token"
+        });
     }
 }

@@ -1,7 +1,6 @@
 ﻿using ECommerce.Domain.Entities.Basket;
-using ECommerce.UseCases.Common;
 
-namespace ECommerce.UseCases.Profiles;
+namespace ECommerce.Domain.Contracts;
 
 public interface IBasketRepository
 {

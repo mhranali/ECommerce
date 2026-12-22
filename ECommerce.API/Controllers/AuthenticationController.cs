@@ -9,9 +9,17 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     private readonly IAuthenticationService authenticationService = authenticationService;
 
     [HttpPost("Login")]
-    public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
+    [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<UserDto>> Login(LoginDto loginDto, CancellationToken ct = default)
     {
-        return ToActionResult(await authenticationService.LoginAsync(loginDto));
+        return ToActionResult(await authenticationService.LoginAsync(loginDto, ct));
 
+    }
+
+    [HttpPost("Register")]
+    public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto, CancellationToken ct = default)
+    {
+        return ToActionResult(await authenticationService.RegisterAsync(registerDto, ct));
     }
 }

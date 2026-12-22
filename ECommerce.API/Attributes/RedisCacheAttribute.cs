@@ -7,11 +7,11 @@ namespace ECommerce.API.Attributes;
 
 public class RedisCacheAttribute : ActionFilterAttribute
 {
-    private readonly int durationInSec;
+    private readonly int _durationInSec;
 
     public RedisCacheAttribute(int durationInSec = 60)
     {
-        this.durationInSec = durationInSec;
+        _durationInSec = durationInSec;
     }
     public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
@@ -40,7 +40,7 @@ public class RedisCacheAttribute : ActionFilterAttribute
          var Executed = await next.Invoke();
         if (Executed.Result is OkObjectResult { Value : not null} ok)
         {
-            await cacheService.SetAsync(cacheKey, ok.Value, TimeSpan.FromSeconds(durationInSec));
+            await cacheService.SetAsync(cacheKey, ok.Value, TimeSpan.FromSeconds(_durationInSec));
         }
     }
 
@@ -53,7 +53,7 @@ public class RedisCacheAttribute : ActionFilterAttribute
         if (request.Query.Any())
         { 
             key.Append("?");
-            foreach (var (k, v) in request.Query)
+            foreach (var (k, v) in request.Query.OrderBy(x=> x.Key))
             {
                 key.Append(k).Append('=').Append(v).Append('&');
                 
