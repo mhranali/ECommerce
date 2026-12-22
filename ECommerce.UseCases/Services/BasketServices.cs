@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
+using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.Basket;
 using ECommerce.UseCases.Common;
 using ECommerce.UseCases.Contracts;
 using ECommerce.UseCases.DTOs.Basket;
-using ECommerce.UseCases.Profiles;
 
 namespace ECommerce.UseCases.Services;
 

@@ -6,7 +6,6 @@ using ECommerce.Infrastructure.Identity.Entities;
 using ECommerce.Infrastructure.Identity.Services;
 using ECommerce.Infrastructure.Repositories;
 using ECommerce.UseCases.Contracts;
-using ECommerce.UseCases.Profiles;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

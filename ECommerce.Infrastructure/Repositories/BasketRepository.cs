@@ -1,6 +1,5 @@
-﻿using ECommerce.Domain.Entities.Basket;
-using ECommerce.UseCases.Common;
-using ECommerce.UseCases.Profiles;
+﻿using ECommerce.Domain.Contracts;
+using ECommerce.Domain.Entities.Basket;
 using StackExchange.Redis;
 using System.Text.Json;
 
